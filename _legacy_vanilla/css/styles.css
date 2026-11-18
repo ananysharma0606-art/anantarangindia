@@ -1,0 +1,150 @@
+/* Anantrang Indian Marketplace - Custom CSS and Fallback Styles */
+:root {
+  --color-primary: #1E1B4B;      /* Royal Indigo */
+  --color-primary-light: #312E81;
+  --color-maroon: #881337;       /* Heritage Maroon */
+  --color-saffron: #D97706;      /* Festive Saffron / Gold */
+  --color-saffron-light: #F59E0B;
+  --color-terracotta: #C2410C;
+  --color-cream: #FDFBF7;
+  --color-sand: #FAF5EE;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-cream);
+  color: #1F2937;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1EFEA;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Origin Seal Badge */
+.origin-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.725rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  border: 1.5px solid #D97706;
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  color: #78350F;
+  box-shadow: 0 1px 3px rgba(217, 119, 6, 0.2);
+}
+
+.origin-seal-panipat {
+  border-color: #B45309;
+  background: linear-gradient(135deg, #FEF3C7 0%, #FBBF24 100%);
+  color: #78350F;
+  box-shadow: 0 2px 4px rgba(180, 83, 9, 0.25);
+}
+
+.origin-seal-stamp {
+  position: relative;
+  border: 2px dashed #B45309;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: #FFFBEB;
+  display: inline-block;
+  transform: rotate(-2deg);
+}
+
+/* Subtle Indian Pattern Backdrop */
+.bg-jharokha-pattern {
+  background-color: #1E1B4B;
+  background-image: radial-gradient(rgba(245, 158, 11, 0.15) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Card Hover Elevation */
+.product-card {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -6px rgba(30, 27, 75, 0.12), 0 4px 8px -2px rgba(30, 27, 75, 0.06);
+}
+
+/* Toast Notification Animation */
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-toast {
+  animation: slideDownFade 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Modal Backdrop */
+.modal-overlay {
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+/* Payment Processing Spinner */
+@keyframes spinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 3s linear infinite;
+}
+
+/* QR Code Display Canvas / Border */
+.qr-frame {
+  border: 12px solid #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Pulse Glow for Launch City */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.7);
+  }
+}
+.launch-badge-glow {
+  animation: glowPulse 2.5s infinite;
+}
+
+/* Fallback Utility classes if CDN is delayed */
+.flex { display: flex; }
+.hidden { display: none !important; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.cursor-pointer { cursor: pointer; }
+.text-center { text-align: center; }

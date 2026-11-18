@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anantrang | From the city of weavers to your home</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧵</text></svg>">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              indigo: '#1E1B4B',
+              indigoLight: '#312E81',
+              maroon: '#881337',
+              saffron: '#D97706',
+              gold: '#F59E0B',
+              terracotta: '#C2410C',
+              cream: '#FDFBF7'
+            }
+          },
+          fontFamily: {
+            serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Heritage Styles and Offline Fallback -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#FDFBF7] text-slate-800 antialiased min-h-screen">
+  
+  <!-- Main Application Container -->
+  <div id="app">
+    <!-- Initial Loading State -->
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-950 to-amber-700 flex items-center justify-center text-white text-3xl font-serif font-black shadow-xl animate-pulse">
+        अ
+      </div>
+      <h2 class="text-xl font-serif font-bold text-indigo-950 mt-4">Anantrang</h2>
+      <p class="text-xs text-amber-800 font-medium">From the city of weavers to your home</p>
+    </div>
+  </div>
+
+  <!-- Modular Scripts -->
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

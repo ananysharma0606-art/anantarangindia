@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: #F7F3EA;
+  --color-surface: #FFFFFF;
+  --color-ink: #1C1B19;
+  --color-muted: #6B665C;
+  --color-hairline: #E3DCCD;
+  --color-accent: #26358F;
+  --color-highlight: #D99A1E;
+  --color-dark: #14130F;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-family: 'Instrument Sans', Geist, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: Newsreader, Fraunces, Georgia, serif;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #EFE9DC;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CFC5B2;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A89C83;
+  }
+}
+
+/* Khadi Loom Fabric Micro-Texture */
+.khadi-texture {
+  background-image: 
+    linear-gradient(90deg, rgba(28, 27, 25, 0.02) 1px, transparent 1px),
+    linear-gradient(rgba(28, 27, 25, 0.02) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Subtle cross-thread linen pattern */
+.linen-card {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(38, 53, 143, 0.04) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* Warp & Weft Thread Detail: A fine 1px running stitch divider */
+.warp-thread-divider {
+  height: 1px;
+  background-image: linear-gradient(to right, #E3DCCD 60%, transparent 40%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+}
+
+.warp-thread-vertical {
+  width: 1px;
+  background-image: linear-gradient(to bottom, #E3DCCD 60%, transparent 40%);
+  background-size: 1px 8px;
+  background-repeat: repeat-y;
+}
+
+/* Archival Stamp / Certificate Badge */
+.archival-stamp {
+  border: 1px dashed #CFC5B2;
+  position: relative;
+  background: #FAF7F0;
+}
+
+/* Postal Stamp Serrated Corner Accent */
+.postal-badge {
+  border: 1px solid #D4BFA7;
+  background: #FAF7F0;
+  box-shadow: 0 1px 3px rgba(28, 27, 25, 0.04);
+  position: relative;
+}
+
+/* Ghosted Devanagari typography watermark */
+.devanagari-ghost {
+  font-family: Newsreader, Georgia, serif;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.045;
+  line-height: 1;
+}
+
+/* Origin Seal Stamp */
+.origin-seal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-hairline);
+  background-color: #FAF7F0;
+  color: var(--color-ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 3px;
+}
+
+.origin-seal-badge--panipat {
+  border-color: #D4BFA7;
+  background-color: #F8F2EA;
+  color: #5C3217;
+}
+
+/* Subtle image zoom on hover without jarring motion */
+.editorial-image-hover {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.editorial-image-hover:hover {
+  transform: scale(1.025);
+}
+
+/* Focus visible styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Text balance utility */
+.text-balance {
+  text-wrap: balance;
+}
