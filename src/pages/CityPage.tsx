@@ -8,10 +8,14 @@ import { ProductCard } from '@/features/catalog/ProductCard';
 import { Button } from '@/components/ui/Button';
 import { WarpDivider } from '@/components/layout/WarpDivider';
 import { SeoHead } from '@/components/common/SeoHead';
-import { MapPin, ArrowRight } from 'lucide-react';
+import { MapPin, ArrowRight, Bell, Sparkles, CheckCircle2 } from 'lucide-react';
+import { useToast } from '@/components/ui/Toast';
 
 export const CityPage: React.FC = () => {
   const { cityId } = useParams<{ cityId: string }>();
+  const { showToast } = useToast();
+  const [waitlistEmail, setWaitlistEmail] = useState('');
+  const [waitlistSubmitted, setWaitlistSubmitted] = useState(false);
 
   // Find current city or fallback to Panipat
   const city = CITIES.find((c) => c.id.toLowerCase() === (cityId || 'panipat').toLowerCase()) || CITIES[0];
@@ -79,9 +83,13 @@ export const CityPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-2">
                 <OriginSeal city={city.name} size="md" isLaunchCity={city.isLaunchCity} />
-                {city.isLaunchCity && (
-                  <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-accent text-white rounded">
-                    Launch City
+                {city.isLaunchCity ? (
+                  <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-emerald-800 text-white rounded">
+                    Phase 1 • Live Beachhead
+                  </span>
+                ) : (
+                  <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-amber-800 text-white rounded">
+                    {city.rolloutBadge || 'Phase 2 • Pipeline'}
                   </span>
                 )}
                 <span className="text-xs text-muted font-mono">{city.state}</span>
@@ -98,6 +106,71 @@ export const CityPage: React.FC = () => {
               <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
                 {city.narrative}
               </p>
+
+              {/* Wedge Strategy Notice */}
+              {city.isLaunchCity ? (
+                <div className="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200/90 text-xs space-y-2">
+                  <div className="flex items-center gap-2 text-emerald-950 font-bold">
+                    <Sparkles className="w-4 h-4 text-emerald-700 shrink-0" />
+                    <span>Active Day 1 Launch Hub • Direct Sourcing Live</span>
+                  </div>
+                  <p className="text-emerald-900 leading-relaxed text-[11px]">
+                    Panipat is our operational wedge: 26 certified home living products—400 TC bedsheets, cloud-soft comforters, AC dohars, heavy sofa slipcovers, waffle bath towels, and circular recycled-wool blankets—are actively fulfilled direct from weavers with zero middleman markup.
+                  </p>
+                  <div className="flex items-center gap-3 pt-1 text-[11px] font-mono text-emerald-900">
+                    <span className="font-semibold">✓ Retail Home Orders</span>
+                    <span>•</span>
+                    <span className="font-semibold">✓ Wholesale B2B Mill Rates (15+ pcs)</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="p-4 rounded-xl bg-amber-50/80 border border-amber-200/90 text-xs space-y-2.5">
+                  <div className="flex items-center gap-2 text-amber-950 font-bold">
+                    <MapPin className="w-4 h-4 text-amber-700 shrink-0" />
+                    <span>Expansion Roadmap • {city.rolloutPhase || 'Phase 2 / Phase 3 Onboarding'}</span>
+                  </div>
+                  <p className="text-amber-900 leading-relaxed text-[11px]">
+                    Under our focused cluster rollout, Panipat is our active live fulfillment cluster. The {city.name} artisan guild is currently undergoing digital catalog onboarding and quality verification. Below is our prototype showcase for investor and customer evaluation.
+                  </p>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (waitlistEmail.trim()) {
+                        setWaitlistSubmitted(true);
+                        showToast(`Joined ${city.name} Launch Waitlist!`, 'You will receive priority access when this cluster goes live.', 'success');
+                      }
+                    }}
+                    className="flex items-center gap-2 pt-1"
+                  >
+                    <input
+                      type="email"
+                      required
+                      placeholder={`Enter email for ${city.name} launch drop...`}
+                      value={waitlistEmail}
+                      onChange={(e) => setWaitlistEmail(e.target.value)}
+                      disabled={waitlistSubmitted}
+                      className="px-3 py-1.5 text-xs bg-surface border border-hairline rounded text-ink focus:outline-none focus:border-accent flex-1 max-w-xs"
+                    />
+                    <button
+                      type="submit"
+                      disabled={waitlistSubmitted}
+                      className="px-3.5 py-1.5 text-xs bg-amber-800 text-white rounded font-medium hover:bg-amber-900 transition-colors shrink-0 flex items-center gap-1 shadow-sm"
+                    >
+                      {waitlistSubmitted ? (
+                        <>
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>Subscribed</span>
+                        </>
+                      ) : (
+                        <>
+                          <Bell className="w-3.5 h-3.5" />
+                          <span>Get Priority Access</span>
+                        </>
+                      )}
+                    </button>
+                  </form>
+                </div>
+              )}
 
               {/* Cluster stats banner */}
               <div className="pt-4 border-t border-hairline/80 grid grid-cols-3 gap-4 max-w-lg text-xs">
@@ -223,11 +296,22 @@ export const CityPage: React.FC = () => {
         {/* Category & Sorting Controls */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-hairline">
           <div>
-            <h2 className="font-serif text-2xl text-ink font-normal">
-              Direct from {city.name} Looms & Forges
+            <h2 className="font-serif text-2xl text-ink font-normal flex items-center gap-2">
+              <span>{city.isLaunchCity ? 'Direct from Panipat Looms' : `${city.name} Guild Pilot Catalog`}</span>
+              <span
+                className={`text-xs font-mono px-2 py-0.5 rounded border ${
+                  city.isLaunchCity
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200 font-bold'
+                    : 'bg-amber-100 text-amber-800 border-amber-200 font-medium'
+                }`}
+              >
+                {city.isLaunchCity ? '🟢 Live Beachhead' : `🟡 ${city.rolloutPhase || 'Phase 2 Preview'}`}
+              </span>
             </h2>
             <p className="text-xs text-muted mt-0.5">
-              Showing {displayedProducts.length} certified items with official "Made in {city.name}" seal
+              {city.isLaunchCity
+                ? `Showing ${displayedProducts.length} certified home living items ready for immediate dispatch. Bedsheets, comforters, blankets, mats, sofa covers & recycled textiles.`
+                : `Showing ${displayedProducts.length} certified sample pieces curated for investor prototype review. Direct commercial dispatch opens in ${city.rolloutPhase || 'Phase 2'}.`}
             </p>
           </div>
 
@@ -283,13 +367,28 @@ export const CityPage: React.FC = () => {
               <Link
                 key={otherCity.id}
                 to={`/city/${otherCity.id}`}
-                className="p-3 rounded border border-hairline bg-surface hover:border-accent/40 text-center transition-all group"
+                className="p-3 rounded border border-hairline bg-surface hover:border-accent/40 text-center transition-all group flex flex-col justify-between"
               >
-                <div className="font-serif text-sm font-medium text-ink group-hover:text-accent">
-                  {otherCity.name}
+                <div>
+                  <div className="font-serif text-sm font-medium text-ink group-hover:text-accent">
+                    {otherCity.name}
+                  </div>
+                  <div className="text-[10px] text-muted truncate mt-0.5">
+                    {otherCity.speciality.split('&')[0]}
+                  </div>
                 </div>
-                <div className="text-[10px] text-muted truncate mt-0.5">
-                  {otherCity.speciality.split('&')[0]}
+                <div className="mt-2">
+                  <span
+                    className={`inline-block text-[9px] font-mono px-1.5 py-0.5 rounded ${
+                      otherCity.isLaunchCity
+                        ? 'bg-emerald-100 text-emerald-800 font-bold'
+                        : otherCity.id === 'jaipur' || otherCity.id === 'moradabad'
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-stone-100 text-stone-600'
+                    }`}
+                  >
+                    {otherCity.isLaunchCity ? '🟢 Live' : otherCity.id === 'jaipur' || otherCity.id === 'moradabad' ? '🟡 Phase 2' : '⚪ Phase 3'}
+                  </span>
                 </div>
               </Link>
             ))}

@@ -27,14 +27,15 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      {/* Top running announcement bar (Etsy-style trust notice) */}
+      {/* Top running announcement bar */}
       <div className="bg-[#1C1B19] text-[#F7F3EA] text-xs py-1.5 px-4 text-center tracking-wide font-sans border-b border-white/10 flex items-center justify-center gap-2 flex-wrap">
-        <span className="text-[10px] uppercase font-bold tracking-widest text-highlight">
-          Panipat Launch Edition
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold tracking-wider uppercase font-mono">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span>Phase 1 Active • Panipat Hub</span>
         </span>
         <span className="text-muted/60">•</span>
         <span className="text-white/90">
-          Direct from Indian craft clusters. Transparent 7% platform fee, zero retail markups.
+          Loom-direct home textiles from India&apos;s weaving capital. Zero showroom markups.
         </span>
         <span className="text-muted/60 hidden md:inline">•</span>
         <span className="text-emerald-400 font-medium hidden md:inline">Free Delivery ₹999+</span>
@@ -43,7 +44,7 @@ export const Header: React.FC = () => {
           to="/wholesale"
           className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 hover:bg-amber-400/30 text-[11px] font-semibold transition-colors"
         >
-          <span>Both Regular (Home) &amp; Wholesale (B2B) Orders</span>
+          <span>Hospitality &amp; Bulk Procurement</span>
           <span className="text-[10px]">→</span>
         </Link>
       </div>
@@ -68,7 +69,7 @@ export const Header: React.FC = () => {
                     </span>
                   </div>
                   <span className="text-[10px] font-sans text-muted tracking-tight hidden xl:block">
-                    From the city of weavers to your home
+                    Loom-direct home living • Starting with Panipat
                   </span>
                 </div>
               </Link>
@@ -182,8 +183,9 @@ export const Header: React.FC = () => {
                     className="absolute top-7 left-0 w-64 bg-surface border border-hairline rounded-lg shadow-float py-2 z-50 text-left"
                     onMouseLeave={() => setCityDropdownOpen(false)}
                   >
-                    <div className="px-3.5 py-1.5 text-[10px] uppercase font-mono tracking-widest text-muted border-b border-hairline/60">
-                      Geographical Clusters
+                    <div className="px-3.5 py-1.5 text-[10px] uppercase font-mono tracking-widest text-muted border-b border-hairline/60 flex justify-between">
+                      <span>Cluster Roadmap</span>
+                      <span className="text-[9px] text-emerald-700 font-bold">Panipat Live</span>
                     </div>
                     {CITIES.map((city) => (
                       <Link
@@ -192,11 +194,18 @@ export const Header: React.FC = () => {
                         onClick={() => setCityDropdownOpen(false)}
                         className="px-3.5 py-2 flex items-center justify-between hover:bg-background transition-colors text-xs text-ink"
                       >
-                        <span className="font-medium">
-                          {city.name} {city.isLaunchCity && '★'}
-                        </span>
-                        <span className="text-[10px] text-muted truncate max-w-[110px]">
-                          {city.speciality.split('&')[0]}
+                        <div className="flex items-center gap-1.5 truncate max-w-[130px]">
+                          <span className="font-medium">{city.name}</span>
+                          {city.isLaunchCity && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                          )}
+                        </div>
+                        <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                          city.isLaunchCity
+                            ? 'bg-emerald-100 text-emerald-900 font-bold'
+                            : 'bg-background text-muted border border-hairline'
+                        }`}>
+                          {city.isLaunchCity ? 'Phase 1 Live' : 'Phase 2/3'}
                         </span>
                       </Link>
                     ))}

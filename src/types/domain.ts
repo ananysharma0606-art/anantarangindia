@@ -39,6 +39,8 @@ export interface City {
     annualProduction: string;
     specialityCraft: string;
   };
+  rolloutPhase?: string;
+  rolloutBadge?: string;
 }
 
 export interface Maker {

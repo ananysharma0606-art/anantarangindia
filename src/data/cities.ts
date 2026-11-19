@@ -20,6 +20,8 @@ export const CITIES: City[] = [
       annualProduction: '75% of Indian Bed Linen',
       specialityCraft: 'Wide-Shuttle Rapier Jacquards',
     },
+    rolloutPhase: 'Phase 1 • Live Cluster (26 Products)',
+    rolloutBadge: '🟢 Live Now (26 Products)',
   },
   {
     id: 'jaipur',
@@ -40,6 +42,8 @@ export const CITIES: City[] = [
       annualProduction: 'Authentic GI Tag Certified',
       specialityCraft: 'Mud-Resist Dabu & Meenakari',
     },
+    rolloutPhase: 'Phase 2 • Guild Onboarding',
+    rolloutBadge: '🟡 Phase 2 • Onboarding',
   },
   {
     id: 'moradabad',
@@ -60,6 +64,8 @@ export const CITIES: City[] = [
       annualProduction: '60% of Indian Brass Export',
       specialityCraft: 'Lost-Wax Sand Casting',
     },
+    rolloutPhase: 'Phase 2 • Quality Audit',
+    rolloutBadge: '🟡 Phase 2 • In Audit',
   },
   {
     id: 'firozabad',
@@ -80,6 +86,8 @@ export const CITIES: City[] = [
       annualProduction: '200+ Million Bangles Yearly',
       specialityCraft: 'Mouth-Blown Optic Glass',
     },
+    rolloutPhase: 'Phase 3 • Expansion Pipeline',
+    rolloutBadge: '⚪ Phase 3 • Planned',
   },
   {
     id: 'varanasi',
@@ -100,6 +108,8 @@ export const CITIES: City[] = [
       annualProduction: 'GI Tag & Silk Mark Certified',
       specialityCraft: 'Kadwa & Kadhwan Brocade',
     },
+    rolloutPhase: 'Phase 3 • Expansion Pipeline',
+    rolloutBadge: '⚪ Phase 3 • Planned',
   },
   {
     id: 'ludhiana',
@@ -120,6 +130,8 @@ export const CITIES: City[] = [
       annualProduction: '80% of Domestic Woollens',
       specialityCraft: '19-Micron Merino Jacquards',
     },
+    rolloutPhase: 'Phase 3 • Expansion Pipeline',
+    rolloutBadge: '⚪ Phase 3 • Planned',
   },
   {
     id: 'kanpur',
@@ -140,6 +152,8 @@ export const CITIES: City[] = [
       annualProduction: 'Global Leather Hub',
       specialityCraft: 'Vegetable Tannery Finishing',
     },
+    rolloutPhase: 'Phase 3 • Expansion Pipeline',
+    rolloutBadge: '⚪ Phase 3 • Planned',
   },
   {
     id: 'saharanpur',
@@ -160,5 +174,7 @@ export const CITIES: City[] = [
       annualProduction: '100% Seasoned Hardwood',
       specialityCraft: 'Brass Inlay & Pierced Jali',
     },
+    rolloutPhase: 'Phase 3 • Expansion Pipeline',
+    rolloutBadge: '⚪ Phase 3 • Planned',
   },
 ];

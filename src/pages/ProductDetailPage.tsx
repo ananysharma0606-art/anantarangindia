@@ -135,8 +135,19 @@ export const ProductDetailPage: React.FC = () => {
           {/* Right Column: Product Details & Actions */}
           <div className="lg:col-span-5 space-y-6">
             {/* Origin & Maker Badge Header */}
-            <div className="flex items-center justify-between gap-3">
-              <OriginSeal city={product.cityName} size="md" isLaunchCity={product.cityId === 'panipat'} />
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-2">
+                <OriginSeal city={product.cityName} size="md" isLaunchCity={product.cityId === 'panipat'} />
+                {product.cityId === 'panipat' ? (
+                  <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200 rounded">
+                    Phase 1 • Live Loom Dispatch
+                  </span>
+                ) : (
+                  <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200 rounded">
+                    Phase 2 Pilot Preview
+                  </span>
+                )}
+              </div>
               <Link
                 to={`/catalog?maker=${maker.id}`}
                 className="text-xs font-semibold text-accent hover:underline flex items-center gap-1"

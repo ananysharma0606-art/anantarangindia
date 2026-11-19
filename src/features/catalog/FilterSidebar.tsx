@@ -48,10 +48,13 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* City Filter */}
       <div className="space-y-2.5">
-        <h4 className="font-mono text-[11px] uppercase tracking-widest text-muted">
-          Artisan City
-        </h4>
-        <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+        <div className="flex items-center justify-between">
+          <h4 className="font-mono text-[11px] uppercase tracking-widest text-muted">
+            Artisan Clusters
+          </h4>
+          <span className="text-[10px] font-mono text-emerald-700 font-medium">Panipat Live</span>
+        </div>
+        <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
           <label className="flex items-center justify-between py-1 cursor-pointer hover:text-accent">
             <span className="flex items-center gap-2">
               <input
@@ -62,7 +65,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                 className="accent-accent cursor-pointer"
               />
               <span className={!filters.city ? 'font-semibold text-ink' : 'text-muted'}>
-                All 8 Cities
+                All 8 Clusters (Full Roadmap)
               </span>
             </span>
           </label>
@@ -77,8 +80,19 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                   className="accent-accent cursor-pointer"
                 />
                 <span className={filters.city === c.id ? 'font-semibold text-ink' : 'text-muted'}>
-                  {c.name} {c.isLaunchCity && '★'}
+                  {c.name}
                 </span>
+              </span>
+              <span
+                className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${
+                  c.isLaunchCity
+                    ? 'bg-emerald-100 text-emerald-800 font-bold'
+                    : c.id === 'jaipur' || c.id === 'moradabad'
+                    ? 'bg-amber-100 text-amber-800'
+                    : 'bg-stone-100 text-stone-600'
+                }`}
+              >
+                {c.isLaunchCity ? 'Live' : c.id === 'jaipur' || c.id === 'moradabad' ? 'Phase 2' : 'Phase 3'}
               </span>
             </label>
           ))}

@@ -31,14 +31,22 @@ export const CategoryOriginBar: React.FC = () => {
   return (
     <section className="bg-surface border-b border-hairline py-6 shadow-sm relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Etsy-Style Category Header */}
+        {/* Category Header */}
         <div className="flex items-center justify-between mb-4">
           <div>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase font-mono border border-emerald-300">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                <span>Phase 1 Active • Panipat Hub</span>
+              </span>
+              <span className="text-muted text-xs">•</span>
+              <span className="text-muted text-xs font-mono">26 Direct-from-Loom Products</span>
+            </div>
             <h2 className="font-serif text-lg sm:text-xl text-ink font-medium">
-              Discover Handcrafted Specialities by City
+              Explore Direct-from-Source Categories by Hub
             </h2>
             <p className="text-xs text-muted mt-0.5">
-              Source direct from India&apos;s master weaving, casting, and forging capitals
+              Panipat bed &amp; bath textiles live now • Regional craft clusters expanding next
             </p>
           </div>
 
@@ -104,12 +112,12 @@ export const CategoryOriginBar: React.FC = () => {
                 <span
                   className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-medium tracking-tight mt-1 transition-colors ${
                     isPanipat
-                      ? 'bg-amber-100 text-amber-900 border border-amber-300 font-semibold'
+                      ? 'bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold'
                       : 'bg-background text-muted border border-hairline group-hover:border-accent/30 group-hover:text-ink'
                   }`}
                 >
-                  <MapPin className="w-2.5 h-2.5 shrink-0 text-accent" />
-                  <span>{cat.specialityCity}</span>
+                  <MapPin className={`w-2.5 h-2.5 shrink-0 ${isPanipat ? 'text-emerald-700' : 'text-accent/60'}`} />
+                  <span>{cat.specialityCity} {isPanipat ? '• Live' : '• Next'}</span>
                 </span>
               </Link>
             );

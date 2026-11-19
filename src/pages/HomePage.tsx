@@ -11,7 +11,6 @@ import {
   Star,
   ShieldCheck,
   HeartHandshake,
-  Sparkles,
   Award,
   Building2,
   Package,
@@ -82,17 +81,53 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-accent uppercase tracking-wider mb-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-highlight" />
-                <span>India&apos;s Handcrafted Heritage</span>
+              <div className="flex items-center gap-2 text-xs font-semibold text-accent uppercase tracking-wider mb-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[11px] font-bold border border-emerald-300">
+                  Phase 1 Launch • Panipat Hub (26 Products Live)
+                </span>
+                <span className="text-muted hidden sm:inline">•</span>
+                <span className="text-muted hidden sm:inline">Loom-Direct Home Living</span>
               </div>
-              <h1 className="font-serif text-3xl sm:text-5xl font-normal text-ink tracking-tight">
-                Find handcrafted treasures from India&apos;s master makers.
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal text-ink tracking-tight leading-[1.08]">
+                Loom-direct home linen &amp; decor. <br className="hidden sm:inline" />
+                Zero middleman markup.
               </h1>
             </div>
-            <p className="text-xs sm:text-sm text-muted max-w-md">
-              Buy directly from family looms and furnaces. Every product carries its city origin seal and 93% goes straight to the artisan.
+            <p className="text-xs sm:text-sm text-muted max-w-md leading-relaxed">
+              Why pay 300% mall markups? We connect you directly to master weaving workshops in <strong>Panipat—India&apos;s textile capital</strong>. 400 TC combed cotton bedsheets, comforters, circular recycled-wool blankets, and heavy sofa covers—certified with audited origin seals.
             </p>
+          </div>
+
+          {/* 3 Quick Proof Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 pt-1">
+            <div className="p-3 rounded-lg bg-surface border border-hairline flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 font-bold text-xs font-mono">
+                %
+              </div>
+              <div>
+                <div className="text-xs font-semibold text-ink">40%–50% Mill Savings</div>
+                <div className="text-[11px] text-muted">Direct weaver floor prices, no mall markup</div>
+              </div>
+            </div>
+            <div className="p-3 rounded-lg bg-surface border border-hairline flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-accent/10 text-accent flex items-center justify-center shrink-0 font-bold text-xs font-mono">
+                GI
+              </div>
+              <div>
+                <div className="text-xs font-semibold text-ink">Audited Cluster Origin</div>
+                <div className="text-[11px] text-muted">100% Panipat combed cotton, no Surat powerloom fakes</div>
+              </div>
+            </div>
+            <div className="p-3 rounded-lg bg-surface border border-hairline flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0 font-bold text-xs font-mono">
+                ₹
+              </div>
+              <div>
+                <div className="text-xs font-semibold text-ink">93% Settled to Weavers</div>
+                <div className="text-[11px] text-muted">Capped 7% fee, direct NEFT in 48 hours</div>
+              </div>
+            </div>
           </div>
 
           {/* Curated 3-Tile Editors' Bento */}
@@ -100,99 +135,105 @@ export const HomePage: React.FC = () => {
             {/* Tile 1: Panipat Launch City Flagship (Wide) */}
             <Link
               to="/city/panipat"
-              className="md:col-span-6 relative rounded-xl overflow-hidden aspect-[16/10] md:aspect-auto md:min-h-[360px] border border-hairline shadow-sm group block"
+              className="md:col-span-6 relative rounded-xl overflow-hidden aspect-[16/10] md:aspect-auto md:min-h-[380px] border border-hairline shadow-sm group block"
             >
               <img
                 src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=1200&q=80"
                 alt="Panipat Handloom Bedding"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark/85 via-dark/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/35 to-transparent" />
 
               <div className="absolute top-4 left-4 flex items-center gap-2">
                 <OriginSeal city="Panipat" isLaunchCity size="sm" />
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-accent text-white font-bold">
-                  Launch City
+                <span className="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase bg-emerald-600 text-white font-bold">
+                  Phase 1 Live Cluster
                 </span>
               </div>
 
               <div className="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
                 <span className="text-[11px] font-mono tracking-wider uppercase opacity-85">
-                  Launch City Speciality • 30,000 Looms
+                  Launch Cluster • 30,000 Looms • 26 Products Live
                 </span>
                 <h3 className="font-serif text-2xl sm:text-3xl font-medium leading-snug">
-                  The Panipat Linen &amp; Jacquard Collection
+                  The Panipat Luxury Bedding &amp; Living Collection
                 </h3>
-                <p className="text-xs text-white/80 line-clamp-1">
-                  400 TC combed cotton sateen sheets, waffle towels, and woollen blankets from ₹999
+                <p className="text-xs text-white/80 line-clamp-2">
+                  400 TC combed cotton sateen sheets, AC dohars, heavy sofa covers, and honeycomb waffle towels direct from the loom.
                 </p>
                 <div className="pt-2 flex items-center gap-1.5 text-xs font-semibold text-highlight">
-                  <span>Shop Panipat Weaves</span>
+                  <span>Explore Panipat Living Collection</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
             </Link>
 
-            {/* Tile 2: Moradabad Brassware */}
+            {/* Tile 2: Panipat Circular Upcycled Textiles & Blankets */}
             <Link
-              to="/catalog?category=brassware"
+              to="/catalog?category=blankets"
               className="md:col-span-3 relative rounded-xl overflow-hidden aspect-[4/5] border border-hairline shadow-sm group block"
             >
               <img
-                src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80"
-                alt="Moradabad Brassware"
+                src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80"
+                alt="Panipat Recycled Wool Blankets"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark/85 via-dark/25 to-transparent" />
 
               <div className="absolute top-3 left-3">
-                <OriginSeal city="Moradabad" size="sm" />
+                <span className="px-2 py-0.5 rounded text-[9px] font-mono uppercase bg-accent text-white font-bold">
+                  Circular Craft
+                </span>
               </div>
 
               <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
-                <span className="text-[10px] font-mono uppercase opacity-80">Peetal Nagri</span>
-                <h4 className="font-serif text-lg font-medium">Hand-Hammered Brass</h4>
-                <p className="text-[11px] text-white/80">From ₹849 • Direct from Moradabad forges</p>
+                <span className="text-[10px] font-mono uppercase opacity-80">Upcycled Wool Capital</span>
+                <h4 className="font-serif text-lg font-medium">Recycled Wool Blankets &amp; Throws</h4>
+                <p className="text-[11px] text-white/80">From ₹899 • Sustainable circular yarn spinning</p>
               </div>
             </Link>
 
-            {/* Tile 3: Varanasi Katan Silks & Firozabad Glass */}
+            {/* Tile 3: Roadmap Expansion Preview (Jaipur & Moradabad) */}
             <div className="md:col-span-3 flex flex-col gap-5">
               <Link
-                to="/catalog?category=sarees"
-                className="relative flex-1 rounded-xl overflow-hidden border border-hairline shadow-sm group block min-h-[170px]"
+                to="/city/jaipur"
+                className="relative flex-1 rounded-xl overflow-hidden border border-hairline shadow-sm group block min-h-[175px]"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80"
-                  alt="Varanasi Silk Sarees"
+                  src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80"
+                  alt="Jaipur Blockprints"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-transparent to-transparent" />
                 <div className="absolute top-2.5 left-2.5">
-                  <OriginSeal city="Varanasi" size="sm" />
+                  <span className="px-1.5 py-0.5 rounded text-[9px] font-mono uppercase bg-amber-600 text-white font-bold">
+                    Phase 2 • Onboarding
+                  </span>
                 </div>
                 <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <h4 className="font-serif text-base font-medium">Katan Brocade Silks</h4>
-                  <span className="text-[10px] text-highlight font-medium">Varanasi Looms</span>
+                  <h4 className="font-serif text-base font-medium">Jaipur Sanganeri Blockprints</h4>
+                  <span className="text-[10px] text-highlight font-medium">Chippa Guild • Drop Preview</span>
                 </div>
               </Link>
 
               <Link
-                to="/catalog?category=glassware"
-                className="relative flex-1 rounded-xl overflow-hidden border border-hairline shadow-sm group block min-h-[170px]"
+                to="/city/moradabad"
+                className="relative flex-1 rounded-xl overflow-hidden border border-hairline shadow-sm group block min-h-[175px]"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80"
-                  alt="Firozabad Glassware"
+                  src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80"
+                  alt="Moradabad Brassware"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-transparent to-transparent" />
                 <div className="absolute top-2.5 left-2.5">
-                  <OriginSeal city="Firozabad" size="sm" />
+                  <span className="px-1.5 py-0.5 rounded text-[9px] font-mono uppercase bg-amber-600 text-white font-bold">
+                    Phase 2 • Quality Audit
+                  </span>
                 </div>
                 <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <h4 className="font-serif text-base font-medium">Mouth-Blown Glassware</h4>
-                  <span className="text-[10px] text-highlight font-medium">Suhag Nagri Forges</span>
+                  <h4 className="font-serif text-base font-medium">Moradabad Chiseled Brass</h4>
+                  <span className="text-[10px] text-highlight font-medium">Peetal Nagari • Drop Preview</span>
                 </div>
               </Link>
             </div>
@@ -459,7 +500,8 @@ export const HomePage: React.FC = () => {
       <WarpDivider withCenterGlyph />
 
       {/* =========================================================================
-          SECTION 5: GEOGRAPHICAL ARTISAN PASSPORT
+          SECTION 5: THE STRATEGIC CLUSTER EXPANSION ROADMAP
+          Investor Positioning: Win Panipat Home Living First, Then Expand
          ========================================================================= */}
       <section className="py-20 bg-surface border-y border-hairline">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -467,18 +509,18 @@ export const HomePage: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent mb-2">
                 <MapPin className="w-3.5 h-3.5" />
-                <span>Geographical Artisan Passport</span>
+                <span>Strategic Cluster Rollout Strategy</span>
               </div>
               <h2 className="font-serif text-3xl sm:text-5xl font-normal text-ink tracking-tight">
-                Explore by Craft Origin Hub
+                Our National Expansion Roadmap
               </h2>
             </div>
             <p className="text-sm text-muted max-w-md">
-              Select any of India&apos;s 8 designated craft clusters to inspect its heritage narrative, active workshops, and signature creations.
+              We prove unit economics and supply density in <strong>Panipat first (Phase 1 • 26 Products Live)</strong>, before plugging subsequent craft hubs into our direct-sourcing pipeline.
             </p>
           </div>
 
-          {/* City Selector Buttons */}
+          {/* City Selector Buttons with Rollout Status */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             {CITIES.map((c) => {
               const isActive = c.id === activeCityId;
@@ -494,9 +536,13 @@ export const HomePage: React.FC = () => {
                   }`}
                 >
                   <span className="font-serif text-sm">{c.name}</span>
-                  {c.isLaunchCity && (
-                    <span className="px-1.5 py-0.5 rounded text-[9px] font-mono uppercase bg-accent text-white font-bold">
-                      Launch
+                  {c.isLaunchCity ? (
+                    <span className="px-2 py-0.5 rounded-full text-[9px] font-mono uppercase bg-emerald-600 text-white font-bold">
+                      Phase 1 Live
+                    </span>
+                  ) : (
+                    <span className="px-1.5 py-0.5 rounded text-[9px] font-mono text-muted bg-stone-100 border border-hairline">
+                      {c.rolloutBadge || 'Phase 2/3'}
                     </span>
                   )}
                 </button>
@@ -515,9 +561,16 @@ export const HomePage: React.FC = () => {
               className="p-6 sm:p-8 rounded-xl border border-hairline bg-background grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
               <div className="lg:col-span-8 space-y-4">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <OriginSeal city={activeCity.name} isLaunchCity={activeCity.isLaunchCity} size="md" />
                   <span className="text-xs text-muted font-mono">{activeCity.state}</span>
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase ${
+                    activeCity.isLaunchCity
+                      ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                      : 'bg-amber-100 text-amber-900 border border-amber-300'
+                  }`}>
+                    {activeCity.rolloutPhase || (activeCity.isLaunchCity ? 'Phase 1 • Live Cluster' : 'Phase 2 • Upcoming Drop')}
+                  </span>
                 </div>
                 <h3 className="font-serif text-3xl text-ink font-normal">
                   {activeCity.name}: {activeCity.speciality}
@@ -545,9 +598,9 @@ export const HomePage: React.FC = () => {
                 <div className="relative aspect-[16/10] w-full rounded overflow-hidden border border-hairline bg-surface">
                   <img src={activeCity.heroImage} alt={activeCity.name} className="w-full h-full object-cover" />
                 </div>
-                <Link to={`/city/${activeCity.id}`}>
+                <Link to={`/city/${activeCity.id}`} className="w-full">
                   <Button variant="outline" size="sm" className="w-full">
-                    <span>View all {activeCity.name} Weaves</span>
+                    <span>{activeCity.isLaunchCity ? 'Shop All 26 Panipat Products' : `View ${activeCity.name} Roadmap`}</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-1" />
                   </Button>
                 </Link>

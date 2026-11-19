@@ -135,11 +135,19 @@ export const CatalogPage: React.FC = () => {
         <div className="mb-6 space-y-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded border border-emerald-200">
+                  Phase 1 Active • Panipat Beachhead
+                </span>
+                <span className="text-[10px] font-mono text-muted">
+                  Phases 2 &amp; 3 Guild Pipeline
+                </span>
+              </div>
               <h1 className="font-serif text-3xl sm:text-4xl text-ink font-normal">
                 Direct-from-Loom Catalog
               </h1>
-              <p className="text-xs sm:text-sm text-muted mt-1">
-                Authentic handcrafted pieces carrying certified city origin seals. Zero middlemen.
+              <p className="text-xs sm:text-sm text-muted mt-1 max-w-xl">
+                Authentic handcrafted pieces carrying certified origin seals. Panipat home decor is live and dispatching direct from weavers; upcoming regional clusters represent our audited onboarding roadmap.
               </p>
             </div>
 
@@ -163,6 +171,58 @@ export const CatalogPage: React.FC = () => {
                 </button>
               )}
             </div>
+          </div>
+
+          {/* Cluster Roadmap Quick Filter Bar */}
+          <div className="flex flex-wrap items-center gap-2 pt-2 pb-1 border-t border-hairline/60">
+            <span className="text-[11px] font-mono uppercase text-muted tracking-wider mr-1">
+              Cluster Scope:
+            </span>
+            <button
+              type="button"
+              onClick={() => setFilters({ ...filters, city: undefined })}
+              className={`px-3 py-1 text-xs rounded-full border transition-all ${
+                !filters.city || filters.city === 'all'
+                  ? 'bg-ink text-white border-ink font-medium shadow-sm'
+                  : 'bg-surface text-ink border-hairline hover:border-accent/40'
+              }`}
+            >
+              All Clusters (84)
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilters({ ...filters, city: 'panipat' })}
+              className={`px-3 py-1 text-xs rounded-full border flex items-center gap-1.5 transition-all ${
+                filters.city === 'panipat'
+                  ? 'bg-emerald-800 text-white border-emerald-800 font-medium shadow-sm'
+                  : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'
+              }`}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>🟢 Panipat Live Beachhead (26)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilters({ ...filters, city: 'jaipur' })}
+              className={`px-3 py-1 text-xs rounded-full border transition-all ${
+                filters.city === 'jaipur'
+                  ? 'bg-amber-800 text-white border-amber-800 font-medium shadow-sm'
+                  : 'bg-amber-50/70 text-amber-900 border-amber-200 hover:bg-amber-100'
+              }`}
+            >
+              🟡 Jaipur (Phase 2 Pipeline)
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilters({ ...filters, city: 'moradabad' })}
+              className={`px-3 py-1 text-xs rounded-full border transition-all ${
+                filters.city === 'moradabad'
+                  ? 'bg-amber-800 text-white border-amber-800 font-medium shadow-sm'
+                  : 'bg-amber-50/70 text-amber-900 border-amber-200 hover:bg-amber-100'
+              }`}
+            >
+              🟡 Moradabad (Phase 2 Audit)
+            </button>
           </div>
 
           {/* Active Filter Chips */}
@@ -227,6 +287,35 @@ export const CatalogPage: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            {/* Contextual Cluster Roadmap Callout */}
+            {filters.city === 'panipat' && (
+              <div className="p-4 rounded-lg bg-emerald-50/80 border border-emerald-200/90 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div>
+                  <span className="font-bold text-emerald-950 flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                    <span>Phase 1 Beachhead • Panipat Loom Hub (26 Products Live)</span>
+                  </span>
+                  <p className="text-emerald-800 text-[11px] mt-0.5">
+                    Loom-direct 400 TC bedsheets, cloud comforters, AC dohars, heavy sofa covers, waffle towels, and circular recycled-wool blankets. 100% direct-from-weavers.
+                  </p>
+                </div>
+                <span className="shrink-0 text-[10px] font-mono px-2 py-1 bg-emerald-100 text-emerald-900 rounded font-bold border border-emerald-300">
+                  Retail + Wholesale Mill Rates
+                </span>
+              </div>
+            )}
+
+            {filters.city && filters.city !== 'panipat' && filters.city !== 'all' && (
+              <div className="p-4 rounded-lg bg-amber-50/80 border border-amber-200/90 text-xs">
+                <span className="font-bold text-amber-950 flex items-center gap-1.5">
+                  <span>🟡 Roadmap Expansion Pipeline • {filters.city.toUpperCase()} Cluster</span>
+                </span>
+                <p className="text-amber-800 text-[11px] mt-0.5">
+                  Artisan workshop onboarding &amp; quality audits currently underway. Displaying certified catalog pieces for investor prototype evaluation; commercial dispatch rolling out in Phase 2.
+                </p>
+              </div>
+            )}
 
             {/* Products Grid or Empty State */}
             {filteredProducts.length === 0 ? (
