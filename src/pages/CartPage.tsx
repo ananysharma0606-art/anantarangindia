@@ -305,23 +305,15 @@ export const CartPage: React.FC = () => {
                 <p className="text-[11px] text-muted">Includes GST and packaging at origin workshop.</p>
               </div>
 
-              {/* 7% Commission Visual Explainer */}
-              <div className="p-3.5 bg-background rounded border border-hairline space-y-2 text-xs">
-                <div className="flex items-center justify-between font-medium text-ink text-[11px] uppercase tracking-wider">
-                  <span className="flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Fair Split Ledger</span>
-                  </span>
-                  <span className="text-emerald-700">93% to Artisan</span>
+              {/* Customer Trust Reassurance */}
+              <div className="p-3.5 bg-background rounded border border-hairline space-y-1.5 text-xs">
+                <div className="flex items-center gap-1.5 font-medium text-emerald-800 text-[11px] uppercase tracking-wider">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Direct Loom Sourcing</span>
                 </div>
-                <div className="h-1.5 w-full bg-hairline rounded-full overflow-hidden flex">
-                  <div className="bg-emerald-600 h-full" style={{ width: '93%' }} />
-                  <div className="bg-accent h-full" style={{ width: '7%' }} />
-                </div>
-                <div className="flex justify-between text-[11px] text-muted pt-1">
-                  <span>Artisan Payout: <strong className="text-emerald-700">{formatRupee(breakdown.makerPayout)}</strong></span>
-                  <span>Anantrang Fee: <span className="text-accent">{formatRupee(breakdown.commissionAmount)} (7%)</span></span>
-                </div>
+                <p className="text-[11px] text-muted leading-relaxed">
+                  Every product is packaged and shipped direct from verified artisan clusters. 100% genuine handcrafted quality backed by 7-day doorstep returns.
+                </p>
               </div>
 
               {/* Proceed to Checkout CTA */}

@@ -192,12 +192,12 @@ export const CheckoutPage: React.FC = () => {
             <div className="relative w-16 h-16 mx-auto flex items-center justify-center">
               <Loader2 className="w-12 h-12 text-accent animate-spin" />
             </div>
-            <h2 className="font-serif text-2xl text-ink font-normal">Authorizing Direct Settlement...</h2>
+            <h2 className="font-serif text-2xl text-ink font-normal">Processing Loom-Direct Order...</h2>
             <p className="text-xs text-muted leading-relaxed">
-              Verifying 7% platform fee and scheduling 93% net payout to the artisan's Panipat bank account.
+              Confirming order details and scheduling direct dispatch from the artisan's Panipat workshop.
             </p>
-            <div className="pt-2 text-[11px] font-mono text-accent">
-              Transacting ₹{breakdown.buyerTotal.toLocaleString()} • Zero Middleman Audit
+            <div className="pt-2 text-[11px] font-mono text-emerald-800">
+              Total ₹{breakdown.buyerTotal.toLocaleString()} • Direct Workshop Fulfillment
             </div>
           </div>
         ) : (
@@ -221,7 +221,7 @@ export const CheckoutPage: React.FC = () => {
               )}
             </div>
 
-            {/* Order Review & 7% Split Sidebar */}
+            {/* Order Review Sidebar */}
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-surface p-6 rounded-lg border border-hairline shadow-sm space-y-4 text-xs">
                 <div className="flex items-center justify-between border-b border-hairline pb-3">
@@ -293,20 +293,15 @@ export const CheckoutPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Explicit Transparency Ledger */}
-                <div className="p-3 bg-background rounded border border-hairline space-y-2 mt-4">
-                  <div className="flex justify-between items-center text-[11px] font-semibold uppercase text-ink">
-                    <span>Where Your Money Goes</span>
-                    <span className="text-emerald-700">93% to Maker</span>
+                {/* Direct Loom Assurance */}
+                <div className="p-3 bg-background rounded border border-hairline space-y-1.5 mt-4 text-xs">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase text-emerald-800">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Direct Loom Sourcing</span>
                   </div>
-                  <div className="h-1.5 w-full bg-hairline rounded-full overflow-hidden flex">
-                    <div className="bg-emerald-600 h-full" style={{ width: '93%' }} />
-                    <div className="bg-accent h-full" style={{ width: '7%' }} />
-                  </div>
-                  <div className="flex justify-between text-[11px] text-muted pt-1">
-                    <span>Artisan Receives: <strong className="text-emerald-700 font-mono">{formatRupee(breakdown.makerPayout)}</strong></span>
-                    <span>Platform Fee (7%): <span className="text-accent font-mono">{formatRupee(breakdown.commissionAmount)}</span></span>
-                  </div>
+                  <p className="text-[11px] text-muted leading-relaxed">
+                    Fulfilled directly by certified master artisan workshops. Backed by 7-day doorstep craft returns.
+                  </p>
                 </div>
 
                 <div className="text-[10px] text-muted flex items-center justify-center gap-1.5 pt-2">

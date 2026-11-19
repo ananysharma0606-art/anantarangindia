@@ -4,9 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   MapPin,
-  TrendingDown,
-  Coins,
-  BadgeCheck,
   ChevronRight,
   Star,
   ShieldCheck,
@@ -15,6 +12,7 @@ import {
   Building2,
   Package,
   Truck,
+  Coins,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { OriginSeal } from '@/components/ui/OriginSeal';
@@ -25,8 +23,6 @@ import { BulkQuoteModal } from '@/features/wholesale/BulkQuoteModal';
 import { CITIES } from '@/data/cities';
 import { PRODUCTS } from '@/data/products';
 import { MAKERS } from '@/data/makers';
-import { formatRupee } from '@/lib/utils';
-import { calculateCommissionBreakdown } from '@/lib/commission';
 import { SeoHead } from '@/components/common/SeoHead';
 
 export const HomePage: React.FC = () => {
@@ -36,20 +32,6 @@ export const HomePage: React.FC = () => {
 
   // State for wholesale quote modal
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-
-  // State for interactive Middleman vs Anantrang price slicer
-  const [retailProductPrice, setRetailProductPrice] = useState<number>(2400);
-
-  // Computed comparison metrics
-  const middlemanWeaverShare = Math.round(retailProductPrice * 0.18);
-  const middlemanBrokers = Math.round(retailProductPrice * 0.35);
-  const middlemanRetailMarkup = retailProductPrice - middlemanWeaverShare - middlemanBrokers;
-
-  // Anantrang direct model
-  const anantrangDirectPrice = Math.round(retailProductPrice * 0.58);
-  const anantrangSplit = calculateCommissionBreakdown(anantrangDirectPrice);
-  const buyerSavings = retailProductPrice - anantrangDirectPrice;
-  const artisanIncomeMultiplier = (anantrangSplit.makerPayout / middlemanWeaverShare).toFixed(1);
 
   // Products filtered by selected passport city
   const cityFilteredProducts = PRODUCTS.filter((p) => p.cityId === activeCityId).slice(0, 4);
@@ -65,7 +47,7 @@ export const HomePage: React.FC = () => {
     <div className="bg-background min-h-screen text-ink khadi-texture">
       <SeoHead
         title="Anantrang (अनंतरंग) | Handcrafted Indian Marketplace • Direct from Makers"
-        description="Discover one-of-a-kind handcrafted finds direct from India's master weavers and artisan workshops. Every item origin-sealed with a transparent 7% platform fee."
+        description="Discover authentic handcrafted home decor and living collections direct from India's master weavers. Zero showroom markups, certified origin seals."
       />
 
       {/* =========================================================================
@@ -120,12 +102,12 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
             <div className="p-3 rounded-lg bg-surface border border-hairline flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0 font-bold text-xs font-mono">
-                ₹
+              <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-900 flex items-center justify-center shrink-0 font-bold text-xs">
+                <Truck className="w-4 h-4 text-emerald-800" />
               </div>
               <div>
-                <div className="text-xs font-semibold text-ink">93% Settled to Weavers</div>
-                <div className="text-[11px] text-muted">Capped 7% fee, direct NEFT in 48 hours</div>
+                <div className="text-xs font-semibold text-ink">48-Hr Loom Dispatch</div>
+                <div className="text-[11px] text-muted">Direct from weavers with 7-day doorstep returns</div>
               </div>
             </div>
           </div>
@@ -359,148 +341,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <WarpDivider withCenterGlyph />
-
       {/* =========================================================================
-          SECTION 4: UNIVERSITY PITCH SHOWSTOPPER — INTERACTIVE PRICE SLICER
-         ========================================================================= */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent/30 bg-accent/5 text-accent text-xs font-semibold uppercase tracking-wider">
-            <Coins className="w-3.5 h-3.5" />
-            <span>Economic Transparency Thesis</span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-normal text-ink tracking-tight">
-            The Middleman Markup vs. Anantrang Slicer
-          </h2>
-          <p className="text-sm text-muted">
-            Drag the slider to test any retail showroom price. See how traditional commerce starves the weaver while Anantrang pays 3.5× higher income at 42% lower cost to the buyer.
-          </p>
-        </div>
-
-        {/* Interactive Comparison Card */}
-        <div className="bg-surface rounded-xl border border-hairline p-6 sm:p-10 shadow-sm max-w-4xl mx-auto space-y-8">
-          {/* Slider Control */}
-          <div className="space-y-3 bg-background p-5 rounded-lg border border-hairline">
-            <div className="flex justify-between items-center text-xs">
-              <span className="font-semibold uppercase tracking-wider text-muted">
-                Select Retail Mall Bedding Price:
-              </span>
-              <span className="font-serif text-2xl font-semibold text-ink">
-                {formatRupee(retailProductPrice)}
-              </span>
-            </div>
-            <input
-              type="range"
-              min="1000"
-              max="5000"
-              step="100"
-              value={retailProductPrice}
-              onChange={(e) => setRetailProductPrice(Number(e.target.value))}
-              className="w-full accent-accent cursor-pointer"
-            />
-            <div className="flex justify-between text-[11px] text-muted">
-              <span>Budget Mall Sheet (₹1,000)</span>
-              <span>Luxury Showroom Jacquard (₹5,000)</span>
-            </div>
-          </div>
-
-          {/* Two-Column Side-by-Side Model Comparison */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-            {/* Traditional Retail Model */}
-            <div className="p-6 rounded-lg border border-rose-200 bg-rose-50/30 flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-rose-800">
-                    Traditional Retail System
-                  </span>
-                  <span className="text-xs font-mono bg-rose-100 text-rose-800 px-2 py-0.5 rounded">
-                    Middlemen Heavy
-                  </span>
-                </div>
-                <div className="font-serif text-3xl font-semibold text-ink">
-                  {formatRupee(retailProductPrice)}
-                </div>
-                <p className="text-xs text-muted">
-                  Buyer pays hefty margins for mall showroom air conditioning, multiple wholesale tiers, and private-label rebadging.
-                </p>
-
-                <div className="space-y-2 pt-2 text-xs">
-                  <div className="flex justify-between py-1 border-b border-rose-100">
-                    <span className="text-muted">Master Weaver Receives (18%):</span>
-                    <strong className="text-ink">{formatRupee(middlemanWeaverShare)}</strong>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-rose-100 text-rose-800">
-                    <span>Wholesalers &amp; Brokers (35%):</span>
-                    <span>+{formatRupee(middlemanBrokers)}</span>
-                  </div>
-                  <div className="flex justify-between py-1 text-rose-900">
-                    <span>Mall Showroom Markup (47%):</span>
-                    <span>+{formatRupee(middlemanRetailMarkup)}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-3 rounded bg-rose-100/60 text-[11px] text-rose-900 flex items-center gap-2">
-                <TrendingDown className="w-4 h-4 shrink-0 text-rose-700" />
-                <span>Weaver gets barely 18% of what you spend.</span>
-              </div>
-            </div>
-
-            {/* Anantrang Direct 7% Model */}
-            <div className="p-6 rounded-lg border-2 border-accent bg-accent/5 flex flex-col justify-between space-y-5 shadow-sm">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                    Anantrang Direct Model
-                  </span>
-                  <span className="text-xs font-mono bg-accent text-white px-2 py-0.5 rounded">
-                    Audited 7% Cap
-                  </span>
-                </div>
-                <div className="flex items-baseline gap-3">
-                  <span className="font-serif text-3xl font-bold text-ink">
-                    {formatRupee(anantrangDirectPrice)}
-                  </span>
-                  <span className="text-xs font-semibold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
-                    Save {formatRupee(buyerSavings)} (42% Less)
-                  </span>
-                </div>
-                <p className="text-xs text-muted">
-                  Direct artisan listing with Panipat origin seal. No middlemen markups.
-                </p>
-
-                <div className="space-y-2 pt-2 text-xs">
-                  <div className="flex justify-between py-1 border-b border-accent/20 text-emerald-800">
-                    <span className="font-medium">Direct Artisan Payout (93%):</span>
-                    <strong className="text-base font-serif font-bold text-emerald-700">{formatRupee(anantrangSplit.makerPayout)}</strong>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-accent/20 text-accent">
-                    <span>Anantrang Platform Fee (7%):</span>
-                    <span>{formatRupee(anantrangSplit.commissionAmount)}</span>
-                  </div>
-                  <div className="flex justify-between py-1 text-muted">
-                    <span>Direct Cluster Delivery:</span>
-                    <span className="text-emerald-700 font-semibold uppercase">Free</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-3 rounded bg-emerald-100/80 border border-emerald-300 text-[11px] text-emerald-950 flex items-center gap-2">
-                <BadgeCheck className="w-5 h-5 shrink-0 text-emerald-700" />
-                <span>
-                  Artisan earns <strong>{artisanIncomeMultiplier}× more</strong> than from a wholesale trader, while you pay <strong>42% less</strong>!
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <WarpDivider withCenterGlyph />
-
-      {/* =========================================================================
-          SECTION 5: THE STRATEGIC CLUSTER EXPANSION ROADMAP
+          SECTION 4: THE STRATEGIC CLUSTER EXPANSION ROADMAP
           Investor Positioning: Win Panipat Home Living First, Then Expand
          ========================================================================= */}
       <section className="py-20 bg-surface border-y border-hairline">
@@ -641,7 +483,7 @@ export const HomePage: React.FC = () => {
                 </h2>
 
                 <p className="text-sm text-white/70 max-w-2xl leading-relaxed">
-                  Furnishing a boutique hotel, curating corporate Diwali hampers, or planning wedding trousseau? Source direct from Panipat master weavers and Moradabad brass forges with low MOQs, volume savings up to 38%, and a 7% platform fee.
+                  Furnishing a boutique hotel, curating corporate hampers, or stocking your store? Source direct from Panipat master weavers and artisan forges with low MOQs, volume savings up to 38%, and fast cluster dispatch.
                 </p>
 
                 {/* 3 Value Pillars */}
@@ -731,9 +573,9 @@ export const HomePage: React.FC = () => {
             <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto sm:mx-0">
               <Award className="w-6 h-6" />
             </div>
-            <h3 className="font-serif text-xl text-ink font-medium">Support Independent Makers (93%)</h3>
+            <h3 className="font-serif text-xl text-ink font-medium">Direct Weaver Support</h3>
             <p className="text-xs text-muted leading-relaxed">
-              We cap platform fees at strictly 7%. 93% of your payment is remitted directly to the weaver&apos;s registered bank account within 48 hours of dispatch.
+              By buying direct from the loom, you bypass commercial trading markups and ensure master weaving families receive fair, sustainable value for generational craftsmanship.
             </p>
           </div>
 

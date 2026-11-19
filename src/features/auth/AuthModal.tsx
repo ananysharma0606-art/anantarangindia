@@ -73,7 +73,7 @@ export const AuthModal: React.FC = () => {
             {activeTab === 'signin' ? 'Welcome back to Anantrang' : 'Join the Direct Artisan Network'}
           </h2>
           <p className="text-xs text-muted mt-1 max-w-xs mx-auto">
-            From the city of weavers to your home — transparent 7% commission, zero middlemen.
+            From the city of weavers to your home — direct loom sourcing, zero middleman markup.
           </p>
         </div>
 

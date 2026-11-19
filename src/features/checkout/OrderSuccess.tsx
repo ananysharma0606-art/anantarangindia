@@ -2,8 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Order } from '@/types/domain';
 import { formatRupee } from '@/lib/utils';
-import { CommissionExplainer } from './CommissionExplainer';
-import { CheckCircle2, PackageCheck, Printer, ArrowRight } from 'lucide-react';
+import { CheckCircle2, PackageCheck, Printer, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 export interface OrderSuccessProps {
@@ -50,12 +49,16 @@ export const OrderSuccess: React.FC<OrderSuccessProps> = ({ order }) => {
         </div>
       </div>
 
-      {/* The Core Requirement: Transparent Fee Split Explainer */}
-      <CommissionExplainer
-        grossAmount={order.grossAmount}
-        discount={order.discount}
-        makerName="Shiva Handloom Creations (Panipat)"
-      />
+      {/* Artisan Workshop Dispatch Guarantee */}
+      <div className="bg-surface border border-hairline rounded-md p-6 space-y-2 text-xs">
+        <div className="flex items-center gap-2 text-emerald-800 font-semibold uppercase tracking-wider text-[11px]">
+          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <span>Authentic Handcrafted Origin Guarantee</span>
+        </div>
+        <p className="text-muted leading-relaxed">
+          Your order has been routed directly to master weavers at Shiva Handloom Creations in Panipat. Every piece undergoes origin seal stamping and quality inspection prior to SpeedPost dispatch.
+        </p>
+      </div>
 
       {/* Tracking Stepper */}
       <div className="bg-surface border border-hairline rounded-md p-6 space-y-4">

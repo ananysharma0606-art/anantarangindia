@@ -13,7 +13,6 @@ import { PincodeChecker } from '@/features/product/PincodeChecker';
 import { ReviewList } from '@/features/product/ReviewList';
 import { ProductCard } from '@/features/catalog/ProductCard';
 import { BulkQuoteModal } from '@/features/wholesale/BulkQuoteModal';
-import { calculateCommissionBreakdown } from '@/lib/commission';
 import { formatRupee, calculateDiscount } from '@/lib/utils';
 import { SeoHead } from '@/components/common/SeoHead';
 import {
@@ -24,7 +23,6 @@ import {
   RotateCcw,
   ShieldCheck,
   ChevronRight,
-  Info,
   Building2,
   Package,
 } from 'lucide-react';
@@ -57,9 +55,6 @@ export const ProductDetailPage: React.FC = () => {
   const currentPrice = selectedVariant ? selectedVariant.price : product.price;
   const originalPrice = selectedVariant?.mrp || product.mrp;
   const discountPercent = calculateDiscount(currentPrice, originalPrice);
-
-  // Commission breakdown for transparent display
-  const breakdown = calculateCommissionBreakdown(currentPrice);
 
   // More from this city
   const moreFromCity = PRODUCTS.filter(
@@ -204,18 +199,6 @@ export const ProductDetailPage: React.FC = () => {
               <p className="text-[11px] text-muted">
                 Inclusive of all taxes. Free shipping on orders over ₹999.
               </p>
-
-              {/* 7% Commission Transparency Snippet */}
-              <div className="pt-2 border-t border-hairline/80 flex items-center justify-between text-xs">
-                <span className="text-muted flex items-center gap-1">
-                  <Info className="w-3.5 h-3.5 text-accent" />
-                  <span>Transparent Price Split:</span>
-                </span>
-                <span className="text-ink">
-                  <strong className="text-emerald-700">{formatRupee(breakdown.makerPayout)}</strong> to {maker.brandName} •{' '}
-                  <span className="text-accent">{formatRupee(breakdown.commissionAmount)} (7%)</span> platform fee
-                </span>
-              </div>
             </div>
 
             {/* Variants & Colors */}

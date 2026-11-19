@@ -188,9 +188,9 @@ export const CityPage: React.FC = () => {
                 </div>
                 <div>
                   <span className="font-serif text-2xl font-normal text-emerald-700 block">
-                    7% Cap
+                    100%
                   </span>
-                  <span className="text-muted">Zero Middleman Audit</span>
+                  <span className="text-muted">Origin Certified</span>
                 </div>
               </div>
             </div>

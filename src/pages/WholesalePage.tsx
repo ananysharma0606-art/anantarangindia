@@ -9,7 +9,6 @@ import { useToast } from '@/components/ui/Toast';
 import { useCartStore } from '@/hooks/useCartStore';
 import { BulkQuoteModal } from '@/features/wholesale/BulkQuoteModal';
 import { formatRupee } from '@/lib/utils';
-import { calculateCommissionBreakdown } from '@/lib/commission';
 import {
   Building2,
   Home,
@@ -132,9 +131,6 @@ export const WholesalePage: React.FC = () => {
       ? showroomRetailValue - totalOrderPrice
       : Math.round(selectedItem.retailPrice * 0.45 * activeQuantity); // Comparison vs traditional showroom markup
 
-  // Split calculation
-  const split = calculateCommissionBreakdown(totalOrderPrice);
-
   const handleAddToCart = () => {
     if (orderMode === 'regular') {
       addItem(selectedItem.productId, undefined, undefined, regularQty, 'regular');
@@ -223,7 +219,7 @@ export const WholesalePage: React.FC = () => {
                     From the city of weavers direct to your home.
                   </h1>
                   <p className="text-base sm:text-lg text-muted max-w-xl leading-relaxed">
-                    Order individual handloom pieces for your personal home. Zero middlemen markups, authentic certified origin seals on every package, and 93% remitted directly to the artisan&apos;s bank.
+                    Order individual handloom pieces for your personal home. Zero showroom markups, authentic certified origin seals on every package, and fast direct dispatch from master weavers.
                   </p>
                 </>
               ) : (
@@ -538,12 +534,12 @@ export const WholesalePage: React.FC = () => {
               </div>
               <div className="pt-2 text-[11px] space-y-1 text-muted border-t border-hairline/80">
                 <div className="flex justify-between">
-                  <span>93% Remitted to Weaver Workshop:</span>
-                  <strong className="text-emerald-700 font-mono">{formatRupee(split.makerPayout)}</strong>
+                  <span>Dispatch Origin:</span>
+                  <strong className="text-ink font-mono">Panipat Weaving Hub</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span>7% Anantrang Audited Platform Fee:</span>
-                  <span className="font-mono text-accent">{formatRupee(split.commissionAmount)}</span>
+                  <span>Tax Invoice:</span>
+                  <span className="text-emerald-800 font-medium">B2B GST Input Credit Invoice</span>
                 </div>
               </div>
             </div>
@@ -650,8 +646,8 @@ export const WholesalePage: React.FC = () => {
                 <strong className="text-ink">7-Day doorstep craft return guarantee</strong>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-muted">Platform Commission:</span>
-                <strong className="text-accent">Strictly 7% (93% to Artisan)</strong>
+                <span className="text-muted">Origin Sourcing:</span>
+                <strong className="text-emerald-700">100% Direct from verified looms</strong>
               </div>
             </div>
 
@@ -704,8 +700,8 @@ export const WholesalePage: React.FC = () => {
                 <strong className="text-ink">Full GST input credit invoices</strong>
               </div>
               <div className="flex justify-between py-1.5">
-                <span className="text-muted">Platform Commission:</span>
-                <strong className="text-accent">Strictly 7% (93% to Artisan)</strong>
+                <span className="text-muted">Origin Sourcing:</span>
+                <strong className="text-emerald-700">100% Direct from verified looms</strong>
               </div>
             </div>
 

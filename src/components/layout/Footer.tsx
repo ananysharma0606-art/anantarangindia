@@ -30,8 +30,7 @@ export const Footer: React.FC = () => {
               <OriginSeal city="Panipat" isLaunchCity />
             </div>
             <p className="text-[11px] text-[#8C8678] leading-relaxed">
-              Platform operates on a fixed 7% sustainability fee. 93% of every transaction is
-              remitted directly to the artisan's registered bank account via NEFT settlement.
+              Direct-from-loom home textiles and Indian handicrafts. Every item is verified at source and dispatched with official geographical cluster seals.
             </p>
           </div>
 
@@ -96,7 +95,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-4 text-[11px] font-mono">
             <span>Panipat Cluster</span>
             <span>•</span>
-            <span>7% Fair Commission</span>
+            <span>Direct Loom Sourcing</span>
             <span>•</span>
             <span>100% Origin Verified</span>
           </div>
