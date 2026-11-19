@@ -139,9 +139,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
               </span>
             )}
           </div>
-          <span className="text-[10px] text-emerald-700 font-mono">
-            93% to Artisan
-          </span>
+          {product.mrp > product.price ? (
+            <span className="text-[10px] text-emerald-800 font-medium bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+              Save {Math.round(((product.mrp - product.price) / product.mrp) * 100)}%
+            </span>
+          ) : (
+            <span className="text-[10px] text-muted font-mono">
+              Loom Direct
+            </span>
+          )}
         </div>
       </div>
     </article>

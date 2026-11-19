@@ -40,7 +40,7 @@ export const PRODUCTS: Product[] = [
     colors: ['Indigo Royal', 'Desert Sand', 'Sage Mist'],
     reviews: [
       { id: 'r1', authorName: 'Dr. Radhika Sen', city: 'New Delhi', rating: 5, comment: 'Phenomenal quality. Heavyweight combed cotton that stays tucked under the mattress.', date: '3 days ago', verifiedPurchase: true },
-      { id: 'r2', authorName: 'Vikram Mehta', city: 'Bengaluru', rating: 5, comment: 'Retail mall brands sell this exact jacquard quality for ₹3,000+. Knowing 93% goes to Shiva Creations is wonderful.', date: '1 week ago', verifiedPurchase: true },
+      { id: 'r2', authorName: 'Vikram Mehta', city: 'Bengaluru', rating: 5, comment: 'Retail mall brands sell this exact jacquard quality for ₹3,000+. Buying it direct from Shiva Creations in Panipat saved me half the price.', date: '1 week ago', verifiedPurchase: true },
     ],
   },
   {

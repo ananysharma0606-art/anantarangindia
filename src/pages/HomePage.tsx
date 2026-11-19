@@ -316,9 +316,9 @@ export const HomePage: React.FC = () => {
                   <span className="text-muted">Cluster:</span>
                   <span>Old Tehsil Handloom Belt, Panipat</span>
                 </div>
-                <div className="flex items-center justify-between text-emerald-700 font-medium">
-                  <span>Direct Compensation:</span>
-                  <span>93% Remitted via NEFT</span>
+                <div className="flex items-center justify-between text-emerald-800 font-medium">
+                  <span>Fulfillment:</span>
+                  <span>Direct Loom Dispatch in 24h</span>
                 </div>
               </div>
 

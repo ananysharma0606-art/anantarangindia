@@ -221,7 +221,7 @@ export const BulkQuoteModal: React.FC<BulkQuoteModalProps> = ({
               <span>Direct SpeedPost freight from Panipat postal hub</span>
             </span>
             <span className="font-semibold text-emerald-800">
-              93% Settled to Master Weaver
+              Direct Loom Wholesale Rates
             </span>
           </div>
 
